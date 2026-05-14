@@ -86,8 +86,11 @@ HYPOTHESIS: dict = {
 # Tuning constants
 # ---------------------------------------------------------------------------
 
-# Claude model to use for all API calls.
+# Model for web_search calls (search quality matters here).
 MODEL: str = "claude-sonnet-4-6"
+
+# Haiku is fast and cheap — sufficient for scoring (pure reasoning, no web search).
+SCORING_MODEL: str = "claude-haiku-4-5-20251001"
 
 # The web_search tool type string — Anthropic may version-bump this.
 WEB_SEARCH_TOOL_TYPE: str = "web_search_20250305"

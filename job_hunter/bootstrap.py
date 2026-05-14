@@ -20,6 +20,7 @@ Python concepts in this module:
 import json
 import re
 import sys
+import time
 
 import anthropic
 
@@ -155,25 +156,33 @@ def _call_claude(client: anthropic.Anthropic, user_prompt: str, tool_type: str) 
     APIs version their features and old clients need graceful degradation.
     """
     tool = _build_web_search_tool(tool_type)
+
+    def _attempt(t: dict) -> anthropic.types.Message:
+        # Inner function so we can share the retry loop for both tool types.
+        # Python concept: functions defined inside other functions (closures)
+        # can read variables from the enclosing scope (client, user_prompt, etc.)
+        for attempt in range(1, 4):  # up to 3 attempts
+            try:
+                return client.messages.create(
+                    model=MODEL,
+                    max_tokens=4096,
+                    system=_SYSTEM_CONTEXT,
+                    messages=[{"role": "user", "content": user_prompt}],
+                    tools=[t],
+                )
+            except anthropic.RateLimitError:
+                wait = 60 * attempt  # 60s, 120s, 180s back-off
+                print(f"[bootstrap] Rate limited (attempt {attempt}/3). Waiting {wait}s…")
+                time.sleep(wait)
+        raise RuntimeError("All retry attempts exhausted due to rate limiting")
+
     try:
-        return client.messages.create(
-            model=MODEL,
-            max_tokens=4096,
-            system=_SYSTEM_CONTEXT,
-            messages=[{"role": "user", "content": user_prompt}],
-            tools=[tool],
-        )
+        return _attempt(tool)
     except anthropic.BadRequestError as err:
         if "tool" in str(err).lower():
             print(f"[bootstrap] Tool type {tool_type!r} rejected, retrying with fallback…")
             fallback_tool = _build_web_search_tool(WEB_SEARCH_TOOL_TYPE_FALLBACK)
-            return client.messages.create(
-                model=MODEL,
-                max_tokens=4096,
-                system=_SYSTEM_CONTEXT,
-                messages=[{"role": "user", "content": user_prompt}],
-                tools=[fallback_tool],
-            )
+            return _attempt(fallback_tool)
         raise
 
 
@@ -209,6 +218,10 @@ def run_bootstrap() -> None:
     if not isinstance(data1, dict):
         print(f"[bootstrap] ERROR: Call 1 returned unexpected type {type(data1)}. Aborting.")
         sys.exit(1)
+
+    # Brief pause between calls so we don't immediately exhaust the per-minute token budget.
+    print("[bootstrap] Waiting 30s before Call 2 to respect rate limits…")
+    time.sleep(30)
 
     # ---- Call 2: companies + salary + tips ----
     print("[bootstrap] Call 2/2 — companies, salaries, and tips…")

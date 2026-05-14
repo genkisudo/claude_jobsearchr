@@ -18,7 +18,7 @@ import re
 import anthropic
 
 import config
-from config import HYPOTHESIS, MODEL
+from config import HYPOTHESIS, SCORING_MODEL
 from dedup import make_dedup_key
 
 BATCH_SIZE = 20  # Max jobs per scoring call (keeps prompt within token limits)
@@ -119,7 +119,7 @@ def _score_batch(client: anthropic.Anthropic, jobs: list[dict]) -> list[dict]:
     )
 
     response = client.messages.create(
-        model=MODEL,
+        model=SCORING_MODEL,
         max_tokens=4096,
         system=SCORING_SYSTEM_PROMPT,
         messages=[{"role": "user", "content": user_message}],

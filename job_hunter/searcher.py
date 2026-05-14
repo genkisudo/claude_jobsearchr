@@ -93,8 +93,8 @@ def generate_queries(role_map: dict) -> list[str]:
     queries.append("L2 technical support fintech remote Europe CET timezone")
     queries.append("Player Support Specialist iGaming remote English speaking")
 
-    # Limit to 12 queries — more than that risks rate limits and spend.
-    return queries[:12]
+    # Limit to 8 queries — good coverage without burning the token budget.
+    return queries[:8]
 
 
 # ---------------------------------------------------------------------------
@@ -188,18 +188,27 @@ def _make_api_call(
         f"Dealbreakers: {', '.join(HYPOTHESIS['dealbreakers'])}"
     )
 
-    return client.messages.create(
-        model=MODEL,
-        max_tokens=4096,
-        system=SEARCH_SYSTEM_PROMPT,
-        messages=[
-            {
-                "role": "user",
-                "content": f"Search: {query}\nContext: {hypothesis_summary}",
-            }
-        ],
-        tools=[{"type": tool_type, "name": "web_search", "max_uses": 3}],
-    )
+    # Retry up to 3 times on rate limit errors with escalating back-off.
+    # Python concept: same pattern as bootstrap.py — 60s, 120s, 180s waits.
+    for attempt in range(1, 4):
+        try:
+            return client.messages.create(
+                model=MODEL,
+                max_tokens=4096,
+                system=SEARCH_SYSTEM_PROMPT,
+                messages=[
+                    {
+                        "role": "user",
+                        "content": f"Search: {query}\nContext: {hypothesis_summary}",
+                    }
+                ],
+                tools=[{"type": tool_type, "name": "web_search", "max_uses": 1}],
+            )
+        except anthropic.RateLimitError:
+            wait = 60 * attempt  # 60s, 120s, 180s
+            print(f"[searcher] Rate limited (attempt {attempt}/3). Waiting {wait}s…")
+            time.sleep(wait)
+    raise anthropic.RateLimitError("All retry attempts exhausted due to rate limiting")
 
 
 def run_search(role_map: dict) -> tuple[list[dict], bool]:
@@ -255,11 +264,11 @@ def run_search(role_map: dict) -> tuple[list[dict], bool]:
         all_jobs.extend(jobs)
         results_per_query.append(len(jobs))
 
-        # Polite rate-limiting: 2 seconds between API calls.
-        # Python concept: ``time.sleep(n)`` pauses execution for n seconds.
-        # For a sequential script this is fine; async code would use asyncio.sleep.
+        # 5-second gap between calls to stay within the 30K tokens/min org limit.
+        # Each web_search call can burn several thousand input tokens (search
+        # results are fed back into context), so 2s was too aggressive.
         if i < len(queries):
-            time.sleep(2)
+            time.sleep(5)
 
     # If every single query returned nothing, flag it for the notifier.
     all_empty = all(count == 0 for count in results_per_query)
