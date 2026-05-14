@@ -33,7 +33,7 @@ from config import MODEL, ROLE_MAP_FILE, WEB_SEARCH_TOOL_TYPE, WEB_SEARCH_TOOL_T
 
 _SYSTEM_CONTEXT = (
     "You are a job market researcher. Research Technical Support L2 and Senior "
-    "Customer Support roles across crypto/Web3, AI, fintech, and iGaming. "
+    "Customer Support androles across crypto/Web3, AI, fintech, and iGaming. "
     "Candidate is in Spain, needs remote EU-friendly English roles."
 )
 

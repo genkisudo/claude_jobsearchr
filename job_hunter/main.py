@@ -33,7 +33,7 @@ from config import MIN_MATCH_SCORE, ROLE_MAP_FILE
 from dedup import filter_new_jobs, load_seen_jobs, mark_jobs_seen, save_seen_jobs
 from notifier import notify, notify_error
 from scorer import attach_scores, score_jobs
-from searcher import run_search
+from searcher import generate_queries, run_search
 
 # Madrid timezone — all log timestamps use this.
 _TZ = ZoneInfo("Europe/Madrid")
@@ -113,6 +113,7 @@ def main() -> None:
     print(f"[main] seen_jobs loaded ({len(seen)} entries)")
 
     # ---- Step 3: Search ----
+    n_queries = len(generate_queries(role_map))
     try:
         all_jobs, all_empty = run_search(role_map)
     except Exception as err:
@@ -164,7 +165,6 @@ def main() -> None:
         return
 
     # ---- Step 8: Notify ----
-    n_queries = len(role_map.get("title_variants", [])) or 10  # estimate
     notify(
         passed_jobs=passed_jobs,
         n_queries=n_queries,

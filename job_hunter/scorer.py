@@ -18,7 +18,7 @@ import re
 import anthropic
 
 import config
-from config import HYPOTHESIS, SCORING_MODEL
+from config import SCORING_MODEL
 from dedup import make_dedup_key
 
 BATCH_SIZE = 20  # Max jobs per scoring call (keeps prompt within token limits)
@@ -27,15 +27,17 @@ SCORING_SYSTEM_PROMPT = """Score each job 0–100 for this candidate:
 - Role: Technical Support L2 / Senior Customer Support
 - Industries: crypto, AI, fintech, iGaming
 - Location: Remote from Spain (CET/CEST). US-only = score 0.
-- Salary: $40k+ USD (€37k+, £33k+). Not listed = benefit of doubt.
+- Salary: $40k+ USD (€37k+, £33k+). Not listed = give full benefit of doubt.
 - Language: English only. Non-English posting = score 0.
 
 Scoring weights:
-- Spain/EU eligibility (30%): "Remote" alone = partial. "Remote EU" = strong. US-only = 0.
-  Check timezone requirements carefully.
-- Role fit (25%): L2/senior support is good. L1 or management or disguised sales = lower.
-- Industry match (20%): Target industries = full score. Adjacent SaaS = partial.
-- Salary fit (15%): $40k+ or equivalent = full. Not listed = 10/15. Below $35k = 0.
+- Spain/EU eligibility (30%): "Remote" with no geo restriction = score as "likely" (good score).
+  "Remote EU/Worldwide" = strong. US-only or US-timezone required = 0. When in doubt, be generous.
+- Role fit (25%): L2/senior support, technical support analyst, support engineer = strong.
+  Customer success manager, technical account manager, customer experience = acceptable (slightly lower).
+  Pure L1 helpdesk, cold sales, marketing = low. "Success" roles that are mostly sales = 0.
+- Industry match (20%): Target industries = full score. Adjacent SaaS/tech = partial credit.
+- Salary fit (15%): $40k+ = full. Not listed = full benefit of doubt (12/15). Below $30k = 0.
 - Quality (10%): Real company, recent posting, clear description.
 
 For EACH job return a JSON object with these exact keys:
@@ -44,7 +46,7 @@ For EACH job return a JSON object with these exact keys:
 Where:
   spain_eligible: one of "yes", "likely", "no", "unclear"
   reason: 2-sentence explanation
-  flag: a warning string or null
+  flag: a warning string or null (only flag genuine blockers, not minor concerns)
 
 Return a JSON array. No markdown fences."""
 
@@ -104,23 +106,13 @@ def _score_batch(client: anthropic.Anthropic, jobs: list[dict]) -> list[dict]:
     which helps Claude parse the structure correctly.
     """
     # Format jobs as a readable JSON block inside the prompt.
+    # Hypothesis context is already in the system prompt — no need to repeat it.
     jobs_json = json.dumps(jobs, indent=2)
-    hypothesis_context = (
-        f"Candidate roles: {', '.join(HYPOTHESIS['roles'])}\n"
-        f"Target industries: {', '.join(HYPOTHESIS['industries'])}\n"
-        f"Location: {HYPOTHESIS['location']}\n"
-        f"Min salary: ${HYPOTHESIS['salary_min_usd']:,} USD/year\n"
-        f"Dealbreakers: {', '.join(HYPOTHESIS['dealbreakers'])}"
-    )
-
-    user_message = (
-        f"Candidate profile:\n{hypothesis_context}\n\n"
-        f"Score these jobs:\n{jobs_json}"
-    )
+    user_message = f"Score these jobs:\n{jobs_json}"
 
     response = client.messages.create(
         model=SCORING_MODEL,
-        max_tokens=4096,
+        max_tokens=2048,
         system=SCORING_SYSTEM_PROMPT,
         messages=[{"role": "user", "content": user_message}],
         # No tools here — scoring is pure reasoning, not web search.

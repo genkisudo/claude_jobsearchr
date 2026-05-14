@@ -88,13 +88,14 @@ def generate_queries(role_map: dict) -> list[str]:
                 f"{title} {industry} remote Europe hiring 2026"
             )
 
-    # Add a few broader "EU remote support" queries for coverage.
-    queries.append("senior customer support crypto Web3 remote EU English 2026")
-    queries.append("L2 technical support fintech remote Europe CET timezone")
+    # Add broader queries that cover the wider title set.
+    queries.append("customer success manager crypto Web3 remote EU English 2026")
+    queries.append("technical support analyst fintech remote Europe CET timezone")
+    queries.append("support engineer AI SaaS remote EU English speaking 2026")
     queries.append("Player Support Specialist iGaming remote English speaking")
 
-    # Limit to 8 queries — good coverage without burning the token budget.
-    return queries[:8]
+    # Limit to 10 queries — 6 title×industry + 4 broad coverage.
+    return queries[:10]
 
 
 # ---------------------------------------------------------------------------
@@ -194,7 +195,7 @@ def _make_api_call(
         try:
             return client.messages.create(
                 model=MODEL,
-                max_tokens=4096,
+                max_tokens=2048,
                 system=SEARCH_SYSTEM_PROMPT,
                 messages=[
                     {
@@ -208,7 +209,7 @@ def _make_api_call(
             wait = 60 * attempt  # 60s, 120s, 180s
             print(f"[searcher] Rate limited (attempt {attempt}/3). Waiting {wait}s…")
             time.sleep(wait)
-    raise anthropic.RateLimitError("All retry attempts exhausted due to rate limiting")
+    raise RuntimeError("All retry attempts exhausted due to rate limiting")
 
 
 def run_search(role_map: dict) -> tuple[list[dict], bool]:

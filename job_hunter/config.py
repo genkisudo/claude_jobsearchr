@@ -73,7 +73,17 @@ TELEGRAM_CHAT_ID: str = os.environ.get("TELEGRAM_CHAT_ID") or exit(
 # ---------------------------------------------------------------------------
 
 HYPOTHESIS: dict = {
-    "roles": ["Technical Support L2", "Senior Customer Support"],
+    "roles": [
+        "Technical Support L2",
+        "Senior Customer Support",
+        "Technical Support Analyst",
+        "Customer Success Manager",
+        "Customer Support Specialist",
+        "Support Engineer",
+        "Technical Account Manager",
+        "Customer Experience Manager",
+        "QA / Operations Specialist",
+    ],
     "industries": ["crypto", "AI", "fintech", "iGaming"],
     "location": "Remote, from Spain/EU",
     "salary_min_usd": 40_000,  # underscore separators make big numbers readable
@@ -99,7 +109,7 @@ WEB_SEARCH_TOOL_TYPE: str = "web_search_20250305"
 WEB_SEARCH_TOOL_TYPE_FALLBACK: str = "web_search_20260209"
 
 # Jobs with a score below this threshold are not sent to Telegram.
-MIN_MATCH_SCORE: int = 60
+MIN_MATCH_SCORE: int = 45
 
 # How many days before a seen job is eligible to be re-surfaced.
 SEEN_JOBS_TTL_DAYS: int = 90
