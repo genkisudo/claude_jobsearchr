@@ -1,0 +1,264 @@
+{
+  "title_variants": [
+    "Technical Support Engineer L2",
+    "Technical Support Engineer II",
+    "Senior Technical Support Engineer",
+    "Customer Support Specialist (Crypto / Web3)",
+    "Customer Frontline Support Engineer",
+    "Community Support Engineer",
+    "Designated Support Engineer III",
+    "Trading System Support Engineer",
+    "Senior Customer Support Representative",
+    "VIP Customer Support Representative",
+    "Customer Experience Associate",
+    "Tech Customer Support (Blockchain & Backend)",
+    "Customer Support Analyst",
+    "Support Operations Manager",
+    "Player Support Agent (iGaming / Crypto)",
+    "Customer Success Manager (Fintech / Web3)",
+    "Senior Customer Success Manager",
+    "Technical Support Specialist (DeFi / Blockchain)",
+    "QA Support Engineer (Trading Platform)",
+    "Backend Production Support Engineer",
+    "Support Escalation Engineer",
+    "Customer Experience Manager",
+    "Senior Player Experience Agent",
+    "Client Success Manager (Fintech)",
+    "AI-Assisted Support Specialist"
+  ],
+  "job_boards": [
+    {
+      "name": "Web3.Career",
+      "url": "https://web3.career/customer-support-jobs",
+      "notes": "Largest Web3 job board with 74,000+ listings across 7,200+ projects. Has a dedicated Customer Support category and remote + Europe filters. Lists roles from Binance, Bitpanda, Crypto.com, and more. Updated daily."
+    },
+    {
+      "name": "CryptoJobsList",
+      "url": "https://cryptojobslist.com/jobs-europe",
+      "notes": "400+ active Europe-specific crypto/Web3 jobs. Majority require EU work auth or remote eligibility within CET/EET time zones. Strong for compliance, ops, and customer support roles at firms like Ledger, Bitpanda, Gnosis."
+    },
+    {
+      "name": "Remote3.co",
+      "url": "https://www.remote3.co/",
+      "notes": "Specialized Web3/crypto board with 22,000+ listings; 3,700+ new per month. Has a dedicated Customer Support category. Real-time Telegram alerts. Covers DeFi, NFT, blockchain, and crypto-native companies globally."
+    },
+    {
+      "name": "Cryptocurrency Jobs (cryptocurrencyjobs.co)",
+      "url": "https://cryptocurrencyjobs.co/customer-support/",
+      "notes": "Leading board for blockchain and crypto jobs with 15,000+ listings at 2,000+ startups. Has a dedicated Customer Support section covering Customer Success, Community Manager, and Support Specialist roles. Updated daily."
+    },
+    {
+      "name": "CryptoJobs.com",
+      "url": "https://www.cryptojobs.com/web3",
+      "notes": "Fast-growing AI-powered crypto employment portal. Covers full-time, part-time, contract, and remote Web3 jobs. Lists Technical Support Engineers and senior customer roles at leading blockchain companies."
+    },
+    {
+      "name": "Crypto.careers",
+      "url": "https://www.crypto-careers.com/jobs/search/customer-services",
+      "notes": "Focused exclusively on crypto/blockchain. Has a dedicated Customer Services job category covering support roles at both startups and established crypto firms. Good for senior-level and specialist positions."
+    },
+    {
+      "name": "WeWorkRemotely",
+      "url": "https://weworkremotely.com/remote-europe-jobs",
+      "notes": "General remote job board with a Europe-specific filter and a Customer Support category. Active postings for crypto iGaming platforms (e.g. Whale Season). Good for cross-sector remote support roles in crypto, fintech, and AI."
+    },
+    {
+      "name": "Pentasia",
+      "url": "https://www.pentasia.com/cm/candidates/remote",
+      "notes": "The #1 specialist iGaming & gambling recruitment agency globally, with 14,000+ placed candidates since 2001. Lists remote-eligible roles across Europe including senior player support, VIP support, and technical support for online gambling/sportsbook companies."
+    },
+    {
+      "name": "Jobgether",
+      "url": "https://jobgether.com/search/remote-work-in-europe-remote-work-jobgether",
+      "notes": "Large AI-matched remote job platform with 200,000+ listings. Europe-specific filter available. Covers fintech, iGaming, and tech support roles. Verifies job authenticity. Useful for Spain-based candidates targeting EU-friendly remote roles."
+    },
+    {
+      "name": "Remote In Europe",
+      "url": "https://remoteineurope.eu/",
+      "notes": "Curated job board specifically for EU remote roles in programming, design, product, marketing, and customer success. Has featured iGaming/crypto/fintech companies. Open to candidates in Spain and all EU countries."
+    },
+    {
+      "name": "Remotive",
+      "url": "https://remotive.com/remote-europe-jobs?locations=Europe",
+      "notes": "Established remote job board with a dedicated Europe location filter. Covers customer support, fintech, and tech roles. Useful for finding roles explicitly open to European time zones and EU employment contracts."
+    },
+    {
+      "name": "RemoteOK",
+      "url": "https://remoteok.com/remote-fintech-jobs",
+      "notes": "Well-known global remote job board. Has fintech, crypto, and customer support category filters. Lists roles from companies like Tether and Unlimit. Searchable by tech stack, salary, and region including Europe."
+    },
+    {
+      "name": "Arc.dev",
+      "url": "https://arc.dev/remote-jobs/igaming",
+      "notes": "Dedicated iGaming remote job section alongside broader tech remote listings. Good for Spain-based candidates targeting iGaming companies hiring across Europe. Covers freelance-to-full-time support and technical roles."
+    }
+  ],
+  "target_companies": [
+    {
+      "name": "Kraken",
+      "industry": "Crypto/Web3",
+      "careers_url": "https://www.kraken.com/careers"
+    },
+    {
+      "name": "Binance",
+      "industry": "Crypto/Web3",
+      "careers_url": "https://www.binance.com/en/careers"
+    },
+    {
+      "name": "Coinbase",
+      "industry": "Crypto/Web3",
+      "careers_url": "https://www.coinbase.com/careers"
+    },
+    {
+      "name": "Bitpanda",
+      "industry": "Crypto/Web3 & Fintech",
+      "careers_url": "https://www.bitpanda.com/en/careers"
+    },
+    {
+      "name": "Chainalysis",
+      "industry": "Crypto/Web3",
+      "careers_url": "https://www.chainalysis.com/careers/"
+    },
+    {
+      "name": "Ledger",
+      "industry": "Crypto/Web3",
+      "careers_url": "https://www.ledger.com/careers"
+    },
+    {
+      "name": "Gnosis",
+      "industry": "Crypto/Web3 (DeFi)",
+      "careers_url": "https://gnosis.io/careers/"
+    },
+    {
+      "name": "Revolut",
+      "industry": "Fintech",
+      "careers_url": "https://www.revolut.com/careers/"
+    },
+    {
+      "name": "Klarna",
+      "industry": "Fintech",
+      "careers_url": "https://www.klarna.com/careers/"
+    },
+    {
+      "name": "Nuvei",
+      "industry": "Fintech/iGaming Payments",
+      "careers_url": "https://www.nuvei.com/careers"
+    },
+    {
+      "name": "Trustly",
+      "industry": "Fintech",
+      "careers_url": "https://www.trustly.com/careers"
+    },
+    {
+      "name": "Playtech",
+      "industry": "iGaming",
+      "careers_url": "https://www.playtech.com/careers"
+    },
+    {
+      "name": "Bally's Interactive",
+      "industry": "iGaming",
+      "careers_url": "https://www.ballysinteractive.com/careers/"
+    },
+    {
+      "name": "Evolution Gaming",
+      "industry": "iGaming",
+      "careers_url": "https://www.evolution.com/careers/"
+    },
+    {
+      "name": "bet365",
+      "industry": "iGaming",
+      "careers_url": "https://careers.bet365.com/"
+    },
+    {
+      "name": "Intercom",
+      "industry": "AI/SaaS (Customer Support Platform)",
+      "careers_url": "https://www.intercom.com/careers"
+    },
+    {
+      "name": "Zendesk",
+      "industry": "AI/SaaS (Customer Support Platform)",
+      "careers_url": "https://www.zendesk.com/jobs/"
+    },
+    {
+      "name": "Forethought (Zendesk)",
+      "industry": "AI",
+      "careers_url": "https://forethought.ai/careers/"
+    },
+    {
+      "name": "Sierra (Bret Taylor's AI company)",
+      "industry": "AI",
+      "careers_url": "https://sierra.ai/careers"
+    },
+    {
+      "name": "Lorikeet CX",
+      "industry": "AI/Fintech Support",
+      "careers_url": "https://www.lorikeetcx.ai/careers"
+    }
+  ],
+  "salary_benchmarks": {
+    "crypto": {
+      "role": "Technical Support L2 / Senior Customer Support",
+      "currency": "USD",
+      "junior_L1": "$40,000\u2013$60,000",
+      "mid_L2": "$60,000\u2013$90,000",
+      "senior": "$90,000\u2013$120,000",
+      "remote_web3_range_reported": "$60,000\u2013$120,000",
+      "notes": "Token/equity compensation common; remote Web3 customer support roles on CryptoJobsList report $60k\u2013$120k/year. Top companies like Binance, Kraken, Chainalysis actively hire for these roles remotely. EU-based candidates in Spain may see EUR-equivalent packages discounted 10\u201320% vs. US rates. MiCA compliance experience is a fast-track differentiator in Europe in 2025\u20132026.",
+      "source_references": [
+        "cryptojobslist.com/remote_customer-support",
+        "sailonchain.com",
+        "web3.career"
+      ]
+    },
+    "AI": {
+      "role": "Senior Customer Support / Technical Support at AI Companies (Europe)",
+      "currency": "EUR",
+      "support_specialist": "\u20ac35,000\u2013\u20ac55,000",
+      "senior_support_or_L2": "\u20ac55,000\u2013\u20ac80,000",
+      "notes": "AI-sector support roles (e.g., at Zendesk, Intercom, Sierra, Lorikeet) typically pay 20\u201330% above general SaaS support due to technical complexity. SaaS and fintech CSRs with technical issue resolution experience command meaningful premiums. Western/Northern European AI roles skew higher; Spain-based remote roles may reflect mid-band of EU ranges.",
+      "source_references": [
+        "simera.io",
+        "digitaldefynd.com",
+        "lorikeetcx.ai"
+      ]
+    },
+    "fintech": {
+      "role": "Senior Customer Support / Customer Success (Europe, Remote)",
+      "currency": "USD/EUR",
+      "customer_success_associate": "$55,000\u2013$75,000",
+      "senior_customer_support_L2": "$65,000\u2013$95,000",
+      "notes": "Fintech customer-facing roles help companies retain customers and identify upsell opportunities. SaaS and fintech CSRs earn 20\u201330% more than general support due to technical resolution skills. Compliance/KYC-aware candidates are in highest demand in 2025\u20132026 as regulators tighten AML, BSA, and KYC rules across payments, digital banking, and crypto.",
+      "source_references": [
+        "georgiafintechacademy.org",
+        "simera.io",
+        "selbyjennings.com"
+      ]
+    },
+    "iGaming": {
+      "role": "Customer Support Agent / Senior Support (Europe, Remote)",
+      "currency": "EUR",
+      "entry_agent": "\u20ac25,000\u2013\u20ac34,000",
+      "mid_senior_support": "\u20ac34,000\u2013\u20ac55,000",
+      "hourly_freelance_remote": "Up to \u20ac25/hour (full-time transition)",
+      "notes": "iGaming customer service base salary averages ~\u20ac34k/year per Glassdoor data. Senior or technical support roles and VIP customer support roles reach \u20ac45k\u2013\u20ac60k+. Remote roles typically offer slightly lower packages than in-office hubs like Malta, Cyprus, or London. Multilingual English speakers are in demand; Dutch, Finnish, and English are most sought-after language combos. Candidates with fintech or crypto backgrounds are increasingly welcomed for fresh perspectives.",
+      "source_references": [
+        "igamingbusiness.com (iGB-Pentasia Salary Survey 2025)",
+        "glassdoor.com",
+        "igamingcareer.com",
+        "gamblingindustryjobs.com"
+      ]
+    }
+  },
+  "search_tips": [
+    "Filter job boards by 'Europe remote' or 'EMEA remote' \u2014 many companies list roles as open to any EU/EEA country, which makes Spain-based candidates fully eligible without relocation.",
+    "Use niche job boards first: CryptoJobsList (cryptojobslist.com), Web3.Career (web3.career), CryptoCurrencyJobs (cryptocurrencyjobs.co), Remote3 (remote3.co) for crypto/Web3 roles; BettingJobs (bettingjobs.com), Pentasia (pentasia.com), iGamingCareer (igamingcareer.com), GamblingCareers (gamblingcareers.com) for iGaming.",
+    "Target keywords like 'Technical Support L2', 'Tier 2 Support', 'Senior Support Specialist', 'Customer Support Engineer', and 'Technical Account Manager' \u2014 job titles vary widely across industries for the same level of role.",
+    "Highlight MiCA (Markets in Crypto-Assets) regulation familiarity on your CV/LinkedIn if applying to EU crypto or fintech companies \u2014 candidates who reference CASP compliance experience are fast-tracked in 2025\u20132026 hiring.",
+    "For iGaming roles, cross-sector experience in fintech or crypto is actively valued by employers seeking 'fresh perspectives' away from legacy iGaming approaches \u2014 position your background as an advantage, not a gap.",
+    "Mention your CET timezone availability explicitly in your cover letter or application \u2014 EU-remote roles often require CET/EET overlap, and confirming this removes a common recruiter objection for Spain-based candidates.",
+    "Salary negotiation: AI/fintech companies tend to offer 20\u201330% above market for support specialists with technical issue resolution skills \u2014 if you can demonstrate CSAT metrics, resolution time stats, or ticket deflection data, use these as leverage.",
+    "Set up job alerts on LinkedIn, CryptoJobsList, and Web3.Career using combinations like 'support engineer remote Europe', 'L2 support crypto remote', and 'senior support fintech EU' \u2014 new roles are added daily and speed of application matters.",
+    "For AI-company roles (Zendesk, Intercom, Sierra, Lorikeet), emphasize any experience with Zendesk, Intercom, Jira, Salesforce, or API-level troubleshooting \u2014 these are standard stack tools and signal L2+ technical readiness.",
+    "Consider contractor/freelance engagements on platforms like Upwork, Toptal, or direct DAO contributor roles as a bridge strategy \u2014 remote Web3 support contracts frequently convert to full-time and allow you to build a portfolio of crypto/Web3 experience quickly."
+  ]
+}
