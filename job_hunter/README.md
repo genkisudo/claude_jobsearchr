@@ -172,20 +172,6 @@ This project demonstrates:
 
 ---
 
-## 🚀 Recommendations for Next Iterations (Low-effort, High-impact)
-
-### 4. **Track and display match rate / daily metrics**
-   - **Why**: Easy to spot if search is broken (0 jobs) vs. market is slow (few jobs)
-   - **How**: Count jobs at each pipeline step, send a final digest line: `"📈 Total: X found, Y new, Z passed (80%)"` 
-   - **Impact**: ⭐⭐⭐ Better visibility into pipeline health; discover trends.
-
-### 5. **Add email fallback if Telegram fails**
-   - **Why**: Never lose job data due to Telegram outage
-   - **How**: If `notify()` fails, email CSV dump of `passed_jobs` to a personal Gmail
-   - **Impact**: ⭐⭐⭐ Insurance against Telegram downtime; simple SMTP integration.
-
----
-
 ## License
 
 MIT — use as-is or adapt for your own job search.
