@@ -20,7 +20,7 @@ import argparse
 import json
 import os
 import sys
-from datetime import datetime
+from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
 # Import all pipeline modules.
@@ -68,9 +68,27 @@ def _load_role_map() -> dict:
         )
     try:
         with open(ROLE_MAP_FILE) as f:
-            return json.load(f)
+            role_map = json.load(f)
     except json.JSONDecodeError as err:
         sys.exit(f"ERROR: {ROLE_MAP_FILE} is malformed JSON: {err}")
+
+    # Warn if the file was stamped by bootstrap.py and is older than 30 days.
+    # Python concept: ``date.fromisoformat()`` parses "YYYY-MM-DD" strings back
+    # into date objects so we can subtract them and get a timedelta.
+    last_updated = role_map.get("last_updated")
+    if last_updated:
+        age_days = (date.today() - date.fromisoformat(last_updated)).days
+        if age_days > 30:
+            print(
+                f"[main] WARNING: role_map.json is {age_days} days old "
+                f"(last updated {last_updated}). Consider re-running bootstrap.py."
+            )
+        else:
+            print(f"[main] role_map.json last updated {last_updated} ({age_days}d ago)")
+    else:
+        print("[main] WARNING: role_map.json has no last_updated stamp. Re-run bootstrap.py.")
+
+    return role_map
 
 
 def main() -> None:
@@ -95,6 +113,13 @@ def main() -> None:
         action="store_true",
         help="Search and score but skip Telegram and don't update seen_jobs.",
     )
+    parser.add_argument(
+        "--min-score",
+        type=int,
+        default=MIN_MATCH_SCORE,
+        help="Override the default minimum match score for this run.",
+    )
+
     args = parser.parse_args()
 
     # Create logs directory for future use (doesn't harm anything if it exists).
@@ -141,10 +166,10 @@ def main() -> None:
             notify_error(msg)
 
     # ---- Step 6: Filter ----
-    passed_jobs = [j for j in scored_jobs if j.get("score", 0) >= MIN_MATCH_SCORE]
+    passed_jobs = [j for j in scored_jobs if j.get("score", 0) >= args.min_score]
     # Sort best first so the most relevant cards arrive first in Telegram.
     passed_jobs.sort(key=lambda j: j.get("score", 0), reverse=True)
-    print(f"[main] {len(passed_jobs)} job(s) passed score threshold (≥{MIN_MATCH_SCORE})")
+    print(f"[main] {len(passed_jobs)} job(s) passed score threshold (≥{args.min_score})")
 
     # ---- Step 7: Dry run exit ----
     if args.dry_run:
@@ -169,6 +194,7 @@ def main() -> None:
         passed_jobs=passed_jobs,
         n_queries=n_queries,
         n_new=len(new_jobs),
+        n_found=len(all_jobs),
         all_empty=all_empty,
     )
     print("[main] Telegram notifications sent")

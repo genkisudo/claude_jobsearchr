@@ -174,21 +174,6 @@ This project demonstrates:
 
 ## 🚀 Recommendations for Next Iterations (Low-effort, High-impact)
 
-### 1. **Add persistent logging to file**
-   - **Why**: Debugging on VPS is blind without logs; `systemctl status` shows only the last exit code
-   - **How**: Add `logging.basicConfig()` in `main.py` and `bootstrap.py`, write to `logs/job_hunter.log`
-   - **Impact**: ⭐⭐⭐⭐⭐ Instantly debuggable. Catch silent failures.
-
-### 2. **Cache role_map.json validation + add refresh indicator**
-   - **Why**: `bootstrap.py` is slow (2 API calls + 60s delay); useful to know when last refresh happened
-   - **How**: Add `"last_updated": "2026-05-14"` to `role_map.json`, check age in `main.py`, warn if >30 days old
-   - **Impact**: ⭐⭐⭐⭐ Quick sanity check; reminds you to re-bootstrap.
-
-### 3. **Add `--min-score` CLI flag to override threshold at runtime**
-   - **Why**: No need to edit `config.py` to test different score thresholds
-   - **How**: Add `argparse.add_argument("--min-score", type=int, default=MIN_MATCH_SCORE)` in `main.py`
-   - **Impact**: ⭐⭐⭐⭐ Experimentation without code edits; useful for A/B testing.
-
 ### 4. **Track and display match rate / daily metrics**
    - **Why**: Easy to spot if search is broken (0 jobs) vs. market is slow (few jobs)
    - **How**: Count jobs at each pipeline step, send a final digest line: `"📈 Total: X found, Y new, Z passed (80%)"` 

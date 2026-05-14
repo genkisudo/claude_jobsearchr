@@ -221,6 +221,7 @@ def format_job_card(job: dict) -> str:
 def format_digest(
     date: str,
     n_queries: int,
+    n_found: int,
     n_new: int,
     n_passed: int,
     top_jobs: list[dict],
@@ -230,6 +231,7 @@ def format_digest(
     Args:
         date: Formatted date string for the header.
         n_queries: Number of search queries run today.
+        n_found: Total number of jobs found before deduplication.
         n_new: Number of new (unseen) jobs found.
         n_passed: Number of jobs that passed the score threshold.
         top_jobs: Jobs that passed scoring, sorted by score descending.
@@ -237,9 +239,10 @@ def format_digest(
     Returns:
         HTML-formatted digest string.
     """
+    rate = (n_passed / n_new * 100) if n_new > 0 else 0
     lines = [
         f"📊 <b>Daily Digest — {_safe(date)}</b>",
-        f"Searched {n_queries} queries · {n_new} new · {n_passed} passed\n",
+        f"📈 Total: {n_found} found, {n_new} new, {n_passed} passed ({rate:.0f}%)\n",
     ]
     for job in top_jobs:
         score = int(job.get("score", 0))
@@ -260,6 +263,7 @@ def notify(
     passed_jobs: list[dict],
     n_queries: int,
     n_new: int,
+    n_found: int,
     all_empty: bool,
 ) -> None:
     """Send job cards and a digest to Telegram.
@@ -268,6 +272,7 @@ def notify(
         passed_jobs: Jobs that passed ``MIN_MATCH_SCORE``, sorted by score desc.
         n_queries: Number of queries run (for the digest).
         n_new: Number of new (unseen) jobs found before scoring.
+        n_found: Total number of jobs found before deduplication.
         all_empty: If True, every search query returned 0 results.
 
     Python concept: This function never raises — Telegram errors are logged
@@ -296,6 +301,7 @@ def notify(
     digest = format_digest(
         date=date_str,
         n_queries=n_queries,
+        n_found=n_found,
         n_new=n_new,
         n_passed=len(passed_jobs),
         top_jobs=sorted(passed_jobs, key=lambda j: j.get("score", 0), reverse=True),

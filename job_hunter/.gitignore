@@ -22,4 +22,10 @@ logs/
 # macOS
 .DS_Store
 
+# keys
 .env 
+
+# AI
+GEMINI.md 
+CLAUDE.md 
+python_learning_plan.md

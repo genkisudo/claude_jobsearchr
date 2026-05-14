@@ -74,22 +74,21 @@ TELEGRAM_CHAT_ID: str = os.environ.get("TELEGRAM_CHAT_ID") or exit(
 
 HYPOTHESIS: dict = {
     "roles": [
+        "Technical Support Agent",
         "Technical Support L2",
         "Senior Customer Support",
         "Technical Support Analyst",
-        "Customer Success Manager",
         "Customer Support Specialist",
-        "Support Engineer",
         "Technical Account Manager",
         "Customer Experience Manager",
-        "QA / Operations Specialist",
+        "Operations Specialist",
+        "Operations Analyst",
     ],
     "industries": ["crypto", "AI", "fintech", "iGaming"],
-    "location": "Remote, from Spain/EU",
+    "location": "Remote, Spain/EU, Worldwide",
     "salary_min_usd": 40_000,  # underscore separators make big numbers readable
     "language": "English",
-    "timezone": "CET/CEST (UTC+1/+2)",
-    "dealbreakers": ["US-only", "US timezone only", "Non-English"],
+    "dealbreakers": ["US-only", "US timezone only", "Non-English", "Spanish language is a must"],
 }
 
 # ---------------------------------------------------------------------------
@@ -98,6 +97,9 @@ HYPOTHESIS: dict = {
 
 # Model for web_search calls (search quality matters here).
 MODEL: str = "claude-sonnet-4-6"
+
+# Opus for bootstrap — deep training knowledge replaces web search.
+BOOTSTRAP_MODEL: str = "claude-opus-4-6"
 
 # Haiku is fast and cheap — sufficient for scoring (pure reasoning, no web search).
 SCORING_MODEL: str = "claude-haiku-4-5-20251001"
