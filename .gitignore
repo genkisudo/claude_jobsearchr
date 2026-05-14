@@ -1,0 +1,23 @@
+# Secrets — never commit these
+job_hunter/.env
+
+# Auto-generated state files
+job_hunter/seen_jobs.json
+job_hunter/role_map.json
+job_hunter/bootstrap_raw.txt
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+.venv/
+venv/
+env/
+
+# Logs
+logs/
+
+# macOS
+.DS_Store
